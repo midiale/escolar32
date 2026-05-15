@@ -1,0 +1,81 @@
+﻿@model IEnumerable<Escolar32.Models.Despesa>
+
+<div class="container">
+    <div class="row mb-4">
+        <form class="form-inline d-flex flex-wrap align-items-end gap-3" asp-action="DespesaFiltro" method="get">
+            <fieldset class="w-100">
+                <legend><b>Relatório de Despesas por Período</b></legend>
+            </fieldset>
+
+            <div class="form-group">
+                <label for="nomeDespesa" class="control-label me-2">Nome da Despesa</label>
+                <input type="text" name="nomeDespesa" class="form-control" placeholder="Buscar por nome..." value="@ViewData["nomeDespesa"]" />
+            </div>
+
+            <div class="form-group">
+                <label for="minDate" class="control-label me-2">Data Inicial</label>
+                <input type="date" name="minDate" class="form-control" value="@ViewData["minDate"]" />
+            </div>
+
+            <div class="form-group">
+                <label for="maxDate" class="control-label me-2">Data Final</label>
+                <input type="date" name="maxDate" class="form-control" value="@ViewData["maxDate"]" />
+            </div>
+
+            <div class="form-group">
+                <button type="submit" class="btn btn-outline-primary">Filtrar</button>
+            </div>
+        </form>
+    </div>
+
+    <div class="mb-2">
+        <strong>Nova Despesa</strong>
+        <a class="fa-solid fa-file-circle-plus green-icon abrir-modal" asp-area="Admin"
+           asp-controller="Despesas"
+           asp-action="Create"
+           data-title="Nova Despesa"
+           data-url="@Url.Action("Create", "Despesas", new { area = "Admin" })"></a>
+    </div>
+
+    <div class="table-responsive">
+        <table class="table table-striped table-bordered">
+            <thead>
+                <tr>
+                    <th>@Html.DisplayNameFor(model => model.DespesaNome)</th>
+                    <th>@Html.DisplayNameFor(model => model.DataDespesa)</th>
+                    <th>@Html.DisplayNameFor(model => model.DespesaDetalhe)</th>
+                    <th>@Html.DisplayNameFor(model => model.ValorDespesa)</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                @{
+                    decimal totalDespesa = 0;
+                    var orderedModel = Model.OrderByDescending(item => item.DataDespesa);
+                    var rowClass = "even-row";
+
+                    foreach (var item in orderedModel)
+                    {
+                        totalDespesa += item.ValorDespesa;
+                        <tr class="@rowClass">
+                            <td>@Html.DisplayFor(modelItem => item.DespesaNome)</td>
+                            <td>@Html.DisplayFor(modelItem => item.DataDespesa)</td>
+                            <td>@Html.DisplayFor(modelItem => item.DespesaDetalhe)</td>
+                            <td>@Html.DisplayFor(modelItem => item.ValorDespesa)</td>
+                            <td>
+                                <a class="fa-solid fa-trash-can red-icon" asp-action="Delete" asp-route-id="@item.DespesaId"></a>
+                                <a class="fa-regular fa-pen-to-square" asp-action="Edit" asp-route-id="@item.DespesaId"></a>
+                            </td>
+                        </tr>
+                        rowClass = (rowClass == "even-row") ? "odd-row" : "even-row";
+                    }
+
+                    <tr>
+                        <td colspan="3" class="text-end fw-bold">Total das Despesas</td>
+                        <td colspan="2"><strong>@totalDespesa</strong></td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
