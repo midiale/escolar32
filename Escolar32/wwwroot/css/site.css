@@ -2,6 +2,8 @@
 body {
     margin: 0;
     padding: 0;
+    min-height: 100vh;
+    overflow-x: hidden;
 }
 
 main {
@@ -9,9 +11,19 @@ main {
     margin: 0;
 }
 
+img {
+    max-width: 100%;
+    height: auto;
+}
+
 .topo {
-    height: 100px;
+    min-height: 100px;
     background-color: yellow;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px 88px;
 }
 
 .h1 {
@@ -23,11 +35,19 @@ main {
 }
 
 .whats {
-    float: left;
-    margin-top: 10px;
-    margin-left: 20px;
+    position: absolute;
+    left: 20px;
+    top: 10px;
     text-align: center;
+    color: #111;
+    font-size: 14px;
+    text-decoration: none;
 }
+
+    .whats img {
+        width: 60px;
+        height: auto;
+    }
 
 .telefone {
     width: auto;
@@ -37,18 +57,18 @@ main {
     background-color: rgb(35, 33, 33);
 }
 
-.telefone h1 {
-    position: absolute;
-    width: 100%;
-    height: 100%;
-    margin: 0;
-    line-height: 50px;
-    text-align: center;
-    font-size: 40px;
-    color: #fff;
-    transform: translateX(100%);
-    animation: telefone 10s linear infinite;
-}
+    .telefone h1 {
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        margin: 0;
+        line-height: 50px;
+        text-align: center;
+        font-size: 40px;
+        color: #fff;
+        transform: translateX(100%);
+        animation: telefone 10s linear infinite;
+    }
 
 .menu {
     margin-left: 40px;
@@ -125,16 +145,17 @@ main {
     margin-right: 5px;
     font-weight: bold;
 }
+
 .green-icon .indicador {
     color: green;
 }
 
 .even-row {
-    background-color: #f2f2f2; 
+    background-color: #f2f2f2;
 }
 
 .odd-row {
-    background-color: #e6e6e6; 
+    background-color: #e6e6e6;
 }
 
 #pix-key:hover {
@@ -154,7 +175,99 @@ main {
     box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
 }
 
+.content-row {
+    margin-left: 0;
+}
 
+.table-responsive {
+    width: 100%;
+}
+
+.table {
+    min-width: 640px;
+}
+
+.navbar-nav {
+    gap: .25rem;
+}
+
+.home-hero {
+    min-height: clamp(240px, 34vh, 420px);
+    background-image: url('../Imagens/fotos_da_van/VAN_2020.jpeg');
+    background-position: center;
+    background-size: cover;
+}
+
+.home-hero__mask {
+    min-height: inherit;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px 16px;
+    background-color: rgba(35, 35, 31, 0.4);
+    backdrop-filter: blur(3px);
+}
+
+.home-hero .carousel,
+.home-hero .carousel-inner,
+.home-hero .carousel-item {
+    width: 100%;
+}
+
+.home-hero h1 {
+    font-size: clamp(2rem, 7vw, 4.5rem);
+}
+
+.home-hero h3 {
+    font-size: clamp(1.1rem, 4vw, 2rem);
+}
+
+.texto {
+    max-width: 960px;
+    margin-inline: auto;
+    padding-inline: 16px;
+}
+
+.photo-frame {
+    width: min(200px, calc(50vw - 24px));
+    aspect-ratio: 1;
+    border: 10px ridge rgb(140, 30, 30);
+}
+
+    .photo-frame img,
+    .photo-frame a {
+        display: block;
+        width: 100%;
+        height: 100%;
+    }
+
+    .photo-frame img {
+        object-fit: cover;
+    }
+
+.payment-modal-content {
+    width: min(92vw, 520px);
+    height: min(70vh, 420px);
+    top: 50%;
+    left: 50%;
+}
+
+#modal-content-iframe {
+    width: 100%;
+    height: 100%;
+}
+
+.login-page {
+    margin-inline: 0;
+    padding: 24px 12px;
+}
+
+.login-image {
+    display: block;
+    margin-inline: auto;
+    max-height: 360px;
+    object-fit: contain;
+}
 
 /* Keyframes */
 @keyframes letras {
@@ -197,14 +310,45 @@ main {
 
 /* Media Queries */
 @media(max-width: 575.98px) {
-   
+    .topo {
+        min-height: 120px;
+        padding: 18px 12px 12px;
+        align-items: flex-end;
+    }
+
+    .whats {
+        left: 12px;
+        top: 8px;
+        font-size: 12px;
+    }
+
+        .whats img {
+            width: 44px;
+        }
+
+
     .h1 {
         font-size: 25px;
         animation-name: letras;
-        text-align:center;
-        padding-top:30px;
+        text-align: center;
+        padding-top: 30px;
+        overflow-wrap: anywhere;
     }
-        
+
+    .telefone h1 {
+        font-size: 24px;
+    }
+
+    .footer .row {
+        gap: 8px;
+        padding-block: 12px;
+        text-align: center;
+    }
+
+    .modal-content {
+        width: 92vw;
+        max-height: 88vh;
+    }
 }
 
 @media(min-width: 576px) and (max-width: 767.98px) {
@@ -214,11 +358,10 @@ main {
         animation-name: letras;
         text-align: center;
     }
-
 }
 
 @media(min-width: 768px) and (max-width: 991.98px) {
-   
+
     .h1 {
         font-size: 50px;
         animation-name: letras;
@@ -226,7 +369,7 @@ main {
 }
 
 @media(min-width: 992px) and (max-width: 1199.98px) {
-    
+
     .h1 {
         font-size: 70px;
         animation-name: letras;
@@ -234,12 +377,13 @@ main {
 }
 
 @media(min-width: 1200px) {
-   
+
     .h1 {
         font-size: 80px;
         animation-name: letras;
     }
 }
+
 #myModal {
     display: none;
     position: fixed;
