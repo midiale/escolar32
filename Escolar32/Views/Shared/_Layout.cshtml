@@ -11,18 +11,18 @@
     <link rel="shortcut icon" href="~/meutransporteescolar.jpeg">
 
 </head>
-<body class="row">
+<body>
     <header>
         <div class="topo container-fluid ">
-            <a class="whats" href="http://api.whatsapp.com/send?1=pt_BR&amp;phone=5513991846502" target=" _blank">
-                <img src="~/imagens/whatsapp.png" width="60">
+            <a class="whats" href="http://api.whatsapp.com/send?1=pt_BR&amp;phone=5513991846502" target="_blank">
+                <img src="~/imagens/whatsapp.png" alt="WhatsApp">
                 <br />Orçamento
             </a>
             <h1 class="h1">E &nbsp;S&nbsp; C&nbsp; O&nbsp; L&nbsp; A&nbsp; R&nbsp;&nbsp;   3&nbsp; 2</h1>
         </div>
         <nav class="navbar navbar-expand-sm navbar-dark bg-dark">
             <div class="container-fluid">
-                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navegacao" 
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navegacao"
                         aria-controls="navegacao" aria-expanded="false" aria-label="Toggle navigation">
                     <span class="navbar-toggler-icon"></span>
                 </button>
@@ -43,7 +43,7 @@
                             <a class="nav-link text-white" asp-area="" asp-controller="Fotos" asp-action="Fotos">Fotos</a>
                         </li>
                     </ul>
-                    
+
                     @await Html.PartialAsync("_LoginPartial")
                     @if (User.IsInRole("Admin"))
                     {
