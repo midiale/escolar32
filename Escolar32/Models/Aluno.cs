@@ -5,8 +5,6 @@ using System.ComponentModel.DataAnnotations.Schema;
 
 namespace Escolar32.Models
 {
-
-    [Table("Alunos")]
     public class Aluno: IValidatableObject
     {
         public int AlunoId { get; set; }

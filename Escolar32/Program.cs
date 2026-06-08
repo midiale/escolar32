@@ -12,9 +12,17 @@ using System.Globalization;
 
 var builder = WebApplication.CreateBuilder(args);
 var connection = builder.Configuration.GetConnectionString("DefaultConnection");
+//builder.Services.AddDbContext<AppDbContext>(options =>
+//            options.UseSqlServer(connection));
+
 builder.Services.AddDbContext<AppDbContext>(options =>
-            options.UseSqlServer(connection));
-FastReport.Utils.RegisteredObjects.AddConnection(typeof(MsSqlDataConnection));
+    options.UseNpgsql(connection, npgsqlOptions =>
+    {
+        npgsqlOptions.CommandTimeout(60);
+    }));
+
+//FastReport.Utils.RegisteredObjects.AddConnection(typeof(MsSqlDataConnection));
+FastReport.Utils.RegisteredObjects.AddConnection(typeof(FastReport.Data.PostgresDataConnection));
 
 builder.Services.AddIdentity<IdentityUser, IdentityRole>()
                 .AddEntityFrameworkStores<AppDbContext>()
