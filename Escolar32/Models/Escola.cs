@@ -3,7 +3,6 @@ using System.ComponentModel.DataAnnotations.Schema;
 
 namespace Escolar32.Models
 {
-    [Table("Escolas")]
     public class Escola
     {
         public int EscolaId { get; set; }

@@ -58,8 +58,10 @@
   <ItemGroup>
     <PackageReference Include="Azure.Identity" Version="1.21.0" />
     <PackageReference Include="bootstrap" Version="5.3.8" />
+    <PackageReference Include="EFCore.NamingConventions" Version="10.0.1" />
     <PackageReference Include="FastReport.Compat" Version="2026.2.1" />
     <PackageReference Include="FastReport.Data.MsSql" Version="2026.2.1" />
+    <PackageReference Include="FastReport.Data.Postgres" Version="2026.2.1" />
     <PackageReference Include="FastReport.OpenSource" Version="2026.2.1" />
     <PackageReference Include="FastReport.OpenSource.Export.PdfSimple" Version="2026.2.1" />
     <PackageReference Include="FastReport.OpenSource.Web" Version="2026.2.1" />
@@ -75,9 +77,10 @@
       <PrivateAssets>all</PrivateAssets>
       <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
     </PackageReference>
-    <PackageReference Include="Microsoft.IdentityModel.JsonWebTokens" Version="8.18.0" />
+    <PackageReference Include="Microsoft.IdentityModel.JsonWebTokens" Version="8.19.1" />
     <PackageReference Include="Microsoft.VisualStudio.Web.CodeGeneration.Design" Version="10.0.2" />
     <PackageReference Include="Nancy" Version="2.0.0" />
+    <PackageReference Include="Npgsql.EntityFrameworkCore.PostgreSQL" Version="10.0.2" />
     <PackageReference Include="ReflectionIT.Mvc.Paging" Version="10.0.1" />
     <PackageReference Include="SendGrid" Version="9.29.3" />
     <PackageReference Include="System.Data.SqlClient" Version="4.9.1" />
@@ -86,6 +89,7 @@
 
   <ItemGroup>
     <Folder Include="Areas\Usuario\Views\Shared\" />
+    <Folder Include="Migrations\" />
   </ItemGroup>
 
 </Project>
