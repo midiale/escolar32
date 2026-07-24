@@ -107,7 +107,7 @@ namespace Escolar32.Areas.Admin.Controllers
         {
 
             aluno.NomeUsuario = aluno.Email;
-            aluno.DataCadastro = DateTime.Now;
+            aluno.DataCadastro = DateTime.SpecifyKind(DateTime.Now, DateTimeKind.Unspecified);
             aluno.TotalContrato = aluno.ValorParcela * aluno.QtdeParcelas;
             aluno.InicioPgto = aluno.DataCadastro;
             aluno.FimPgto = aluno.InicioPgto.AddMonths((aluno.QtdeParcelas - 1));
@@ -148,7 +148,7 @@ namespace Escolar32.Areas.Admin.Controllers
 
             if (ModelState.IsValid)
             {
-                _context.Add(aluno);
+                _context.Add(aluno);               
                 await _context.SaveChangesAsync();
 
                 return RedirectToAction(nameof(Review), aluno);

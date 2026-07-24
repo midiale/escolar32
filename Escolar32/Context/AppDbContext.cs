@@ -109,6 +109,32 @@ namespace Escolar32.Context
                 .WithMany(e => e.Alunos)
                 .HasForeignKey(a => a.EscolaId)
                 .IsRequired(false);
+
+            // Configuração da data
+
+            modelBuilder.Entity<Aluno>(entity =>
+            {
+                entity.Property(e => e.DataNasc)
+                    .HasColumnType("timestamp without time zone");
+
+                entity.Property(e => e.InicioPgto)
+                    .HasColumnType("timestamp without time zone");
+
+                entity.Property(e => e.FimPgto)
+                    .HasColumnType("timestamp without time zone");
+
+                entity.Property(e => e.DataInicio)
+                    .HasColumnType("timestamp without time zone");
+
+                entity.Property(e => e.DataFim)
+                    .HasColumnType("timestamp without time zone");
+
+                entity.Property(e => e.DataContrato)
+                    .HasColumnType("timestamp without time zone");
+
+                entity.Property(e => e.DataCadastro)
+                    .HasColumnType("timestamp without time zone");
+            });
         }
         public DbSet<Relatorio> Relatorio { get; set; }
     }
