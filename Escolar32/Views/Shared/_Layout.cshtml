@@ -14,45 +14,47 @@
 <body>
     <header>
         <div class="topo container-fluid ">
-            <a class="whats" href="http://api.whatsapp.com/send?1=pt_BR&amp;phone=5513991846502" target="_blank">
+            @* <a class="whats" href="http://api.whatsapp.com/send?1=pt_BR&amp;phone=5513991846502" target="_blank">
                 <img src="~/imagens/whatsapp.png" alt="WhatsApp">
                 <br />Orçamento
-            </a>
+            </a> *@
             <h1 class="h1">E &nbsp;S&nbsp; C&nbsp; O&nbsp; L&nbsp; A&nbsp; R&nbsp;&nbsp;   3&nbsp; 2</h1>
         </div>
-        <nav class="navbar navbar-expand-sm navbar-dark bg-dark">
+        <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
             <div class="container-fluid">
                 <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navegacao"
                         aria-controls="navegacao" aria-expanded="false" aria-label="Toggle navigation">
                     <span class="navbar-toggler-icon"></span>
                 </button>
                 <div class="collapse navbar-collapse" id="navegacao">
-
-                    <ul class="navbar-nav col justify-content-center">
-
-                        <li class="nav-item me-sm-5">
+                    <div class="d-flex flex-column flex-lg-row align-items-start align-items-lg-center w-100 gap-2">
+                        <ul class="navbar-nav flex-grow-1 justify-content-center">
+                            <li class="nav-item mb-1 mb-lg-0 me-lg-4">
                             <a class="nav-link text-white" asp-area="" asp-controller="Home" asp-action="Home">Home</a>
-                        </li>
-                        <li class="nav-item me-sm-5">
+                            </li>
+                            <li class="nav-item mb-1 mb-lg-0 me-lg-4">
                             <a class="nav-link text-white" asp-area="" asp-controller="Escolas" asp-action="Escolas">Escolas</a>
-                        </li>
-                        <li class="nav-item me-sm-5">
+                            </li>
+                            <li class="nav-item mb-1 mb-lg-0 me-lg-4">
                             <a class="nav-link text-white" asp-area="" asp-controller="Bairros" asp-action="Bairros">Bairros</a>
-                        </li>
-                        <li class="nav-item me-sm-5">
+                            </li>
+                            <li class="nav-item mb-1 mb-lg-0 me-lg-4">
                             <a class="nav-link text-white" asp-area="" asp-controller="Fotos" asp-action="Fotos">Fotos</a>
-                        </li>
-                    </ul>
+                            </li>
+                        </ul>
 
-                    @await Html.PartialAsync("_LoginPartial")
-                    @if (User.IsInRole("Admin"))
-                    {
-                        <a class="nav-link text-light" asp-area="Admin" asp-controller="Admin" asp-action="Index">Admin</a>
-                    }
-                    @if (User.IsInRole("Member"))
-                    {
-                        <a class="nav-link text-light" asp-area="Usuario" asp-controller="Home" asp-action="Aluno">Usuário</a>
-                    }
+                        <div class="d-flex flex-column flex-lg-row align-items-start align-items-lg-center gap-1 ms-lg-auto">
+                            @await Html.PartialAsync("_LoginPartial")
+                            @if (User.IsInRole("Admin"))
+                            {
+                                <a class="nav-link text-light" asp-area="Admin" asp-controller="Admin" asp-action="Index">Admin</a>
+                            }
+                            @if (User.IsInRole("Member"))
+                            {
+                                <a class="nav-link text-light" asp-area="Usuario" asp-controller="Home" asp-action="Aluno">Usuário</a>
+                            }
+                        </div>
+                    </div>
                 </div>
             </div>
         </nav>
