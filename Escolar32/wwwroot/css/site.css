@@ -232,6 +232,42 @@ img {
     padding-inline: .25rem;
 }
 
+.auth-actions {
+    margin-left: auto;
+    flex-shrink: 0;
+}
+
+.auth-links-form {
+    margin: 0;
+}
+
+.auth-links-list {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: .5rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.auth-links-list .nav-link {
+    white-space: nowrap;
+    padding-inline: .75rem;
+}
+
+.auth-register-link {
+    min-width: 126px;
+    text-align: center;
+}
+
+.auth-signout-btn {
+    min-width: 210px;
+    white-space: nowrap;
+    text-align: right;
+}
+
 .home-hero {
     min-height: clamp(240px, 34vh, 420px);
     background-image: url('../Imagens/fotos_da_van/VAN_2020.jpeg');
