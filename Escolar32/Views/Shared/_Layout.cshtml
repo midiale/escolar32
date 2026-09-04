@@ -43,7 +43,7 @@
                             </li>
                         </ul>
 
-                        <div class="d-flex flex-column flex-lg-row align-items-start align-items-lg-center gap-1 ms-lg-auto">
+                        <div class="d-flex flex-row align-items-center justify-content-end gap-2 ms-auto auth-actions">
                             @await Html.PartialAsync("_LoginPartial")
                             @if (User.IsInRole("Admin"))
                             {
