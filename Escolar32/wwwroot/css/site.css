@@ -17,35 +17,39 @@ img {
 }
 
 .topo {
-    min-height: 100px;
+    min-height: 120px;
     background-color: yellow;
     position: relative;
     display: flex;
-    align-items: center;
+    align-items: flex-end;
     justify-content: center;
-    padding: 16px 88px;
+    padding: 18px 12px 12px;
 }
 
 .h1 {
     font-weight: bold;
     color: black;
+    font-size: 25px;
     animation-duration: 5s;
     animation-iteration-count: 1;
+    animation-name: letras;
     text-align: center;
+    padding-top: 30px;
+    overflow-wrap: anywhere;
 }
 
 .whats {
     position: absolute;
-    left: 20px;
-    top: 10px;
+    left: 12px;
+    top: 8px;
     text-align: center;
     color: #111;
-    font-size: 14px;
+    font-size: 12px;
     text-decoration: none;
 }
 
     .whats img {
-        width: 60px;
+        width: 44px;
         height: auto;
     }
 
@@ -64,7 +68,7 @@ img {
         margin: 0;
         line-height: 50px;
         text-align: center;
-        font-size: 40px;
+        font-size: clamp(1rem, 5vw, 2.5rem);
         color: #fff;
         transform: translateX(100%);
         animation: telefone 10s linear infinite;
@@ -187,8 +191,45 @@ img {
     min-width: 640px;
 }
 
+.aluno-table {
+    min-width: 780px;
+}
+
+.aluno-table th,
+.aluno-table td {
+    white-space: nowrap;
+    vertical-align: middle;
+}
+
+.action-icons {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.table-action-icon {
+    margin-right: 0;
+    text-decoration: none;
+}
+
+.table-action-icon::after {
+    content: "|";
+    margin-left: 8px;
+    color: currentColor;
+}
+
+.table-action-icon:last-child::after {
+    content: "";
+    margin-left: 0;
+}
+
 .navbar-nav {
     gap: .25rem;
+    width: 100%;
+}
+
+.navbar-nav .nav-link {
+    padding-inline: .25rem;
 }
 
 .home-hero {
@@ -250,6 +291,22 @@ img {
     height: min(70vh, 420px);
     top: 50%;
     left: 50%;
+}
+
+.payment-content {
+    padding: 12px;
+    text-align: center;
+}
+
+.payment-content h3 {
+    margin-top: 12px;
+    font-size: clamp(1.1rem, 4.5vw, 1.6rem);
+}
+
+.pix-key {
+    color: #0d6efd;
+    text-decoration: underline;
+    overflow-wrap: anywhere;
 }
 
 #modal-content-iframe {
@@ -351,28 +408,17 @@ img {
     }
 }
 
-@media(min-width: 576px) and (max-width: 767.98px) {
-
-    .h1 {
-        font-size: 35px;
-        animation-name: letras;
-        text-align: center;
-    }
-}
-
-@media(min-width: 768px) and (max-width: 991.98px) {
+@media(min-width: 768px) {
 
     .h1 {
         font-size: 50px;
-        animation-name: letras;
     }
 }
 
-@media(min-width: 992px) and (max-width: 1199.98px) {
+@media(min-width: 992px) {
 
     .h1 {
         font-size: 70px;
-        animation-name: letras;
     }
 }
 
@@ -380,7 +426,6 @@ img {
 
     .h1 {
         font-size: 80px;
-        animation-name: letras;
     }
 }
 
@@ -401,6 +446,8 @@ img {
     left: 50%;
     top: 50%;
     transform: translate(-50%, -50%);
+    width: min(92vw, 520px);
+    max-height: 88vh;
     background-color: #fefefe;
     border: 1px solid #888;
     border-radius: 5px;
