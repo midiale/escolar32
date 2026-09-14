@@ -95,7 +95,7 @@ namespace Escolar32.Controllers
                     var role = await _userManager.IsInRoleAsync(user, "Admin");
                     if (role)
                     {
-                        return RedirectToAction("Index", "Admin", new { area = "Admin" });
+                        return RedirectToAction("Pagamentos", "Relatorios", new { area = "Admin" });
                     }
 
                     return RedirectToAction("Aluno", "Home", new { area = "Usuario" });
