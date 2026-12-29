@@ -3,6 +3,7 @@ using Escolar32.Context;
 using Escolar32.Models;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
 
 namespace Escolar32.Areas.Admin.Controllers
 {
@@ -15,14 +16,16 @@ namespace Escolar32.Areas.Admin.Controllers
         public RelatoriosController(AppDbContext context)
         {
             _context = context;
-        }               
+        }
 
         public IActionResult Pagamentos()
         {
+            var alunos = _context.Alunos
+                .Include(a => a.Escola)
+                .Where(a => a.ExAluno == false)
+                .ToList();
 
-            var alunos = _context.Alunos.ToList();
-
-            return View(alunos.Where(x => x.ExAluno == false));
+            return View(alunos);
         }
 
         public IActionResult Popup()
