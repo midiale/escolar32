@@ -37,7 +37,10 @@
                         var count = 1;
                         foreach (var item in orderedModel)
                         {
-                            
+                            var idade = DateTime.Today.Year - item.DataNasc.Year;
+                            if (item.DataNasc.Date > DateTime.Today.AddYears(-idade))
+                                idade--;
+
                             var classeCor = "";
 
                             if (item.InicioPgto.Day == 10)
@@ -46,12 +49,11 @@
                                 classeCor = "dia-15";
                             else if (item.InicioPgto.Day == 20)
                                 classeCor = "dia-20";
-                            
 
                             <tr class="@rowClass">
                                 <td class="fixed-column">@count</td>                                                               
                                 <td class="fixed-column">@item.RespFinan?.Split(' ')[0]</td>
-                                <td class="fixed-column">@item.Nome?.Split(' ')[0]</td>
+                                <td class="fixed-column"><span title="Nome completo: @item.Nome&#10;Idade: @idade anos&#10;Nome do pai: @(item.Pai ?? "Não informado")&#10;Nome da mãe: @(item.Mae ?? "Não informado")">@item.Nome?.Split(' ')[0]</span></td>
                                 <td class="fixed-column">@(item.Escola?.EscolaNome.Split(' ')[0])</td>
                                 <td>
                                     @if (item.InicioPgto.Month > 1)
