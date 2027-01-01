@@ -5,6 +5,7 @@
     <Nullable>disable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
 	<OutputType>WinExe</OutputType>
+    <UserSecretsId>8f0de0e4-5ff4-4617-860a-8d999a4adec1</UserSecretsId>
   </PropertyGroup>
 
   <ItemGroup>

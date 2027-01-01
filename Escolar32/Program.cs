@@ -12,8 +12,12 @@ using System.Globalization;
 
 var builder = WebApplication.CreateBuilder(args);
 var connection = builder.Configuration.GetConnectionString("DefaultConnection");
-//builder.Services.AddDbContext<AppDbContext>(options =>
-//            options.UseSqlServer(connection));
+
+if (string.IsNullOrWhiteSpace(connection))
+{
+    throw new InvalidOperationException(
+        "String de conexão não configurada.");
+}
 
 builder.Services.AddDbContext<AppDbContext>(options =>
     options.UseNpgsql(connection, npgsqlOptions =>
