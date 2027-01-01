@@ -11,8 +11,8 @@
                 <thead>
                     <tr>
                         <th class="fixed-column">N°</th>
-                        <th class="fixed-column"></th>
-                        <th class="fixed-column">Nome</th>
+                        <th class="fixed-column">Responsável</th>
+                        <th class="fixed-column">Aluno</th>
                         <th>@Html.DisplayNameFor(model => model.Jan)</th>
                         <th>@Html.DisplayNameFor(model => model.Fev)</th>
                         <th>@Html.DisplayNameFor(model => model.Mar)</th>
@@ -31,12 +31,15 @@
                 </thead>
                 <tbody>
                     @{
-                        var orderedModel = Model.OrderBy(item => item.Nome, StringComparer.CurrentCultureIgnoreCase);
+                        var orderedModel = Model.OrderBy(item => item.RespFinan, StringComparer.CurrentCultureIgnoreCase);
                         var rowClass = "even-row";
                         var count = 1;
                         foreach (var item in orderedModel)
                         {
-                            
+                            var idade = DateTime.Today.Year - item.DataNasc.Year;
+                            if (item.DataNasc.Date > DateTime.Today.AddYears(-idade))
+                                idade--;
+
                             var classeCor = "";
 
                             if (item.InicioPgto.Day == 10)
@@ -45,16 +48,15 @@
                                 classeCor = "dia-15";
                             else if (item.InicioPgto.Day == 20)
                                 classeCor = "dia-20";
-                            
 
                             <tr class="@rowClass">
-                                <td class="fixed-column">@count - </td>
+                                <td class="fixed-column">@count</td>
+                                <td class="fixed-column">@item.RespFinan?.Split(' ')[0]</td>
                                 <td class="fixed-column">
-                                    <a class="fa-solid fa-circle-info fixed-column" asp-controller="Admin" asp-action="Details" asp-route-id="@item.AlunoId"></a>
-                                    <a class="fa-regular fa-pen-to-square fixed-column" asp-controller="Admin" asp-action="Edit" asp-route-id="@item.AlunoId"></a>
+                                    <a class="fa-solid fa-circle-info" asp-controller="Admin" asp-action="Details" asp-route-id="@item.AlunoId" title="Detalhes do aluno"></a>
+                                    <a class="fa-regular fa-pen-to-square" asp-controller="Admin" asp-action="Edit" asp-route-id="@item.AlunoId" title="Editar aluno"></a>
+                                    <span title="Nome completo: @item.Nome&#10;Idade: @idade anos&#10;Nome do pai: @(item.Pai ?? "Não informado")&#10;Nome da mãe: @(item.Mae ?? "Não informado")">@item.Nome?.Split(' ')[0]</span>
                                 </td>
-                                <td class="fixed-column">@Html.DisplayFor(modelItem => item.Nome)</td>
-
                                 <td>
                                     @if (item.InicioPgto.Month > 1)
                                     {
@@ -429,7 +431,6 @@
                             {
                                 totalMeses[i] = mesesPago[i] + mesesAPagar[i];
                             }
-
                             <td colspan="2" style="text-align: right; font-weight: bold">Total Geral:</td>
 
                             foreach (var total in totalMeses)

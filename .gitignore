@@ -33,7 +33,11 @@ bld/
 [Ll]og/
 [Ll]ogs/
 
-# Visual Studio 2015/2017 cache/options directory
+# Arquivos gerados pelo .NET
+bin/
+obj/
+
+# Arquivos temporários do Visual Studio
 .vs/
 # Uncomment if you have tasks that create the project's static files in wwwroot
 #wwwroot/
@@ -361,3 +365,19 @@ MigrationBackup/
 
 # Fody - auto-generated XML schema
 FodyWeavers.xsd
+
+# ASP.NET Core - local secrets and environment-specific files
+# Keep appsettings.json and appsettings.Development.json versioned only
+# when they contain non-sensitive settings.
+appsettings.Local.json
+appsettings.*.local.json
+secrets.json
+secrets.*.json
+.env
+.env.*
+!.env.example
+
+# Local backups and Git history bundles
+*.bundle
+*.bak
+*.backup
